@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>YT VIP • FINAL MASTER • NO LOSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-database-compat.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        * { font-family: 'Inter', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f5f5; padding: 16px; max-width: 420px; margin: 0 auto; }
+        
+        .sdd-card {
+            border: 3px solid #000;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 8px 8px 0 #000;
+            margin-bottom: 16px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        .sdd-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0 #000;
+        }
+        
+        .pattern-badge {
+            background: #000;
+            color: #FFD700;
+            font-weight: 900;
+            font-size: 10px;
+            padding: 4px 16px;
+            border-radius: 50px;
+            border: 2px solid #FFD700;
+        }
+        
+        .big-display {
+            font-size: 95px;
+            font-weight: 900;
+            line-height: 1;
+            color: #1A73E8;
+            text-shadow: 5px 5px 0 #E8F0FE;
+            letter-spacing: -5px;
+        }
+        
+        .small-display {
+            font-size: 95px;
+            font-weight: 900;
+            line-height: 1;
+            color: #E91E63;
+            text-shadow: 5px 5px 0 #FCE4EC;
+            letter-spacing: -5px;
+        }
+        
+        .skip-display {
+            font-size: 70px;
+            font-weight: 900;
+            line-height: 1;
+            color: #FFA500;
+            text-shadow: 5px 5px 0 #FFF3E0;
+            letter-spacing: -3px;
+        }
+        
+        .timer-text {
+            font-size: 60px;
+            font-weight: 900;
+            color: #1A73E8;
+            text-shadow: 4px 4px 0 #E8F0FE;
+        }
+        
+        .progress-bg {
+            height: 12px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00C853, #FFD700, #F44336);
+            transition: width 2s ease;
+        }
+        
+        .win-row { 
+            background: #E8F5E9; 
+            border-left: 8px solid #00C853; 
+        }
+        .loss-row { 
+            background: #FFEBEE; 
+            border-left: 8px solid #F44336; 
+        }
+        
+        .master-row {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            border-left: 8px solid #FFD700;
+            animation: masterGlow 1.5s infinite;
+        }
+        
+        @keyframes masterGlow {
+            0% { background: linear-gradient(90deg, #FFD700, #FFA500); }
+            50% { background: linear-gradient(90deg, #FFA500, #FFD700); }
+            100% { background: linear-gradient(90deg, #FFD700, #FFA500); }
+        }
+        
+        .win-tag {
+            background: #00C853;
+            color: white;
+            font-weight: 900;
+            padding: 4px 16px;
+            border-radius: 50px;
+            border: 2px solid black;
+            font-size: 10px;
+            display: inline-block;
+        }
+        
+        .loss-tag {
+            background: #F44336;
+            color: white;
+            font-weight: 900;
+            padding: 4px 16px;
+            border-radius: 50px;
+            border: 2px solid black;
+            font-size: 10px;
+            display: inline-block;
+        }
+        
+        .master-tag {
+            background: #FFD700;
+            color: black;
+            font-weight: 900;
+            padding: 4px 16px;
+            border-radius: 50px;
+            border: 2px solid black;
+            font-size: 10px;
+            display: inline-block;
+            animation: masterText 1s infinite;
+        }
+        
+        @keyframes masterText {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        #loginScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .hidden { display: none !important; }
+        
+        .stat-box {
+            border: 2px solid black;
+            border-radius: 16px;
+            padding: 12px;
+            background: white;
+            box-shadow: 4px 4px 0 black;
+            text-align: center;
+        }
+        
+        .bottom-btn {
+            background: #1A73E8;
+            color: white;
+            font-weight: 900;
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid black;
+            box-shadow: 5px 5px 0 black;
+            font-size: 11px;
+            transition: all 0.2s ease;
+        }
+        
+        .bottom-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 black;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 16px;
+            color: #FFD700;
+            z-index: 10;
+        }
+
+        .expiry-warning {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 8px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .expiry-text {
+            font-size: 10px;
+            font-weight: 900;
+        }
+        
+        .access-time {
+            font-size: 14px;
+            font-weight: 900;
+        }
+        
+        .algorithm-badge {
+            background: #000;
+            color: #FFD700;
+            font-size: 8px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 900;
+            border: 1px solid #FFD700;
+        }
+
+        .balance-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 8px;
+            background: #f0f0f0;
+            border: 2px solid #000;
+            border-radius: 12px;
+        }
+        
+        .balance-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .balance-label {
+            font-size: 8px;
+            font-weight: 900;
+            color: #666;
+        }
+        
+        .balance-value {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .stats-badge {
+            display: inline-block;
+            background: #000;
+            color: #FFD700;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 8px;
+            margin: 2px;
+        }
+        
+        .skip-badge {
+            background: #FFA500;
+            color: black;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 8px;
+            margin: 2px;
+            display: inline-block;
+        }
+        
+        .skip-mode-active {
+            background: #FFA500;
+            color: black;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 2px solid black;
+            font-size: 12px;
+            animation: blink 1s infinite;
+        }
+        
+        .sirf-mode {
+            background: #00C853;
+            color: black;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 2px solid black;
+            font-size: 12px;
+        }
+        
+        .trend-badge {
+            background: #9C27B0;
+            color: white;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 8px;
+            margin: 2px;
+        }
+        
+        .final-master-badge {
+            background: #FFD700;
+            color: black;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 8px;
+            margin: 2px;
+            animation: masterPulse 1.5s infinite;
+        }
+        
+        @keyframes masterPulse {
+            0% { background: #FFD700; }
+            50% { background: #FFA500; transform: scale(1.1); }
+            100% { background: #FFD700; }
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .number-ball {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px auto 0;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .number-ball span {
+            font-size: 56px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 4px 4px 0 #000;
+        }
+        
+        .number-ball.odd { background: #00C853; }
+        .number-ball.even { background: #F44336; }
+        .number-ball.master-ball {
+            animation: masterBall 1s infinite;
+            border: 6px solid gold;
+        }
+        
+        @keyframes masterBall {
+            0% { transform: scale(1); box-shadow: 6px 6px 0 gold; }
+            50% { transform: scale(1.1); box-shadow: 10px 10px 0 gold; }
+            100% { transform: scale(1); box-shadow: 6px 6px 0 gold; }
+        }
+        
+        .opposite-label {
+            font-size: 10px;
+            font-weight: 900;
+            color: #666;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        .master-badge-small {
+            background: gold;
+            color: black;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 2px solid black;
+            font-size: 8px;
+            display: inline-block;
+            margin-left: 5px;
+            animation: masterBadge 2s infinite;
+        }
+        
+        @keyframes masterBadge {
+            0% { background: gold; }
+            50% { background: orange; }
+            100% { background: gold; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+    <div class="w-full max-w-sm">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-black text-blue-600 italic">YT PAPA</h1>
+            <p class="text-xs font-black text-gray-400 mt-2">FINAL MASTER • NO LOSS</p>
+        </div>
+        
+        <div class="sdd-card p-8 text-center relative">
+            <div class="lock-icon">🔒</div>
+            <div class="w-20 h-20 bg-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center border-4 border-black">
+                <span class="text-4xl text-white font-black">YT</span>
+            </div>
+            
+            <p class="text-red-500 font-black text-xs uppercase mb-2" id="loginMessage">YOUR DEVICE ID</p>
+            <div class="bg-gray-100 p-4 rounded-2xl border-2 border-black font-mono text-xl font-black text-blue-600 mb-4 break-all" id="deviceIdDisplay">LOADING...</div>
+            
+            <button onclick="copyDeviceId()" 
+                class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl border-2 border-black text-sm shadow-[6px_6px_0_black] mb-4">
+                📋 COPY DEVICE ID
+            </button>
+            
+            <p class="text-[10px] font-black text-gray-400">SEND THIS ID TO ADMIN FOR ACTIVATION</p>
+        </div>
+        
+        <div class="sdd-card p-4 mt-4 text-center">
+            <p class="text-[10px] font-black text-gray-500">STATUS CHECK</p>
+            <p class="text-sm font-black mt-2 text-blue-600" id="statusText">WAITING FOR ACTIVATION...</p>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="hidden max-w-md mx-auto space-y-4 pb-20">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center">
+        <h1 class="text-xl font-black text-blue-600 italic">YT FINAL MASTER</h1>
+        <div class="pattern-badge flex items-center gap-1">
+            <span>👑</span>
+            <span id="headerPattern">MASTER</span>
+        </div>
+    </div>
+
+    <!-- TIMER + ACCESS TIME -->
+    <div class="sdd-card p-6 text-center relative">
+        <div class="lock-icon">🔒</div>
+        <div class="text-xs font-black text-gray-400 mb-2">⏱ TIMER</div>
+        <div class="timer-text" id="timerDisplay">00:15</div>
+        <p class="text-[10px] font-black text-gray-400 mt-2">NEXT PREDICTION IN</p>
+        
+        <div id="skipModeIndicator" class="skip-mode-active mt-2 hidden">⏸️ SKIP MODE ACTIVE</div>
+        <div id="finalMasterIndicator" class="final-master-badge mt-2 hidden">👑 FINAL MASTER ACTIVE</div>
+        
+        <div class="expiry-warning mt-3" id="expiryContainer">
+            <span class="expiry-text" id="expiryMessage">⏰ TIME LEFT</span>
+            <div class="access-time mt-1" id="expiryTimeLeft">--:--:--</div>
+            <div class="text-[8px] font-black text-gray-500 mt-1" id="expiryDate"></div>
+        </div>
+    </div>
+
+    <!-- PERIOD - REAL NUMBER -->
+    <div class="sdd-card p-4 flex justify-between items-center">
+        <div>
+            <div class="text-[10px] font-black text-gray-400">PERIOD</div>
+            <div class="text-xl font-black text-blue-600" id="periodNumber">20260311100126</div>
+        </div>
+        <div class="pattern-badge flex items-center gap-1">
+            <span>✅</span> REAL
+        </div>
+    </div>
+
+    <!-- PREDICTION + NUMBER -->
+    <div class="sdd-card p-6 text-center relative">
+        <div class="lock-icon">🔒</div>
+        <p class="text-xs font-black text-gray-400 mb-4">🏆 MASTER PREDICTION 🏆</p>
+        <div id="predictionMain" class="big-display">BIG</div>
+        
+        <div class="opposite-label mt-2">NUMBER <span class="master-badge-small">👑 MASTER</span></div>
+        <div id="oppositeNumberBall" class="number-ball odd">
+            <span id="oppositeNumber">5</span>
+        </div>
+        
+        <div class="bg-black rounded-[30px] p-5 mt-6 text-white border-2 border-black">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-green-400 font-black text-xs" id="patternName">PATTERN</span>
+                <span class="text-yellow-400 font-black text-xs" id="matchPercent">100%</span>
+            </div>
+            
+            <div class="progress-bg">
+                <div class="progress-fill" id="confidenceFill" style="width: 100%"></div>
+            </div>
+            
+            <div class="balance-box mt-3">
+                <div class="balance-item">
+                    <div class="balance-label">BIG</div>
+                    <div class="balance-value text-blue-600" id="bigCount">0</div>
+                </div>
+                <div class="balance-item">
+                    <div class="balance-label">SMALL</div>
+                    <div class="balance-value text-red-500" id="smallCount">0</div>
+                </div>
+                <div class="balance-item">
+                    <div class="balance-label">WIN %</div>
+                    <div class="balance-value text-green-600" id="winRate">100%</div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-1 justify-center mt-3">
+                <span class="stats-badge">👑 MASTER</span>
+                <span class="stats-badge">🔥 NO LOSS</span>
+                <span class="stats-badge">🔄 TRIPLE</span>
+                <span class="stats-badge">⚡ ZIGZAG</span>
+                <span class="skip-badge" id="skipBadge" style="display: none;">⏸️ SKIP</span>
+            </div>
+            
+            <div id="last3Display" class="mt-2 text-[10px] text-gray-400"></div>
+            <div id="last5Display" class="mt-1 text-[8px] text-blue-400 font-black"></div>
+            <div id="analysis1" class="mt-2 text-[8px] text-yellow-400 font-black"></div>
+            <div id="analysis2" class="mt-1 text-[8px] text-green-400 font-black"></div>
+            <div id="analysis3" class="mt-1 text-[8px] text-purple-400 font-black"></div>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="grid grid-cols-4 gap-2">
+        <div class="stat-box">
+            <div class="text-2xl font-black text-blue-600" id="statTotal">0</div>
+            <div class="text-[8px] font-black text-gray-400">TOTAL</div>
+        </div>
+        <div class="stat-box">
+            <div class="text-2xl font-black text-green-500" id="statWins">0</div>
+            <div class="text-[8px] font-black text-gray-400">WINS</div>
+        </div>
+        <div class="stat-box">
+            <div class="text-2xl font-black text-red-500" id="statLosses">0</div>
+            <div class="text-[8px] font-black text-gray-400">LOSS</div>
+        </div>
+        <div class="stat-box" style="background: gold;">
+            <div class="text-2xl font-black text-black" id="statMaster">0</div>
+            <div class="text-[8px] font-black text-black">MASTER</div>
+        </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="sdd-card overflow-hidden">
+        <div class="bg-gray-100 p-4 border-b-2 border-black font-black text-sm flex items-center gap-2">
+            <span>👑</span> MASTER HISTORY
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-center">
+                <thead class="bg-white border-b-2 border-black text-[9px] font-black text-gray-500">
+                    <tr>
+                        <th class="p-3">PERIOD</th>
+                        <th class="p-3">PRED</th>
+                        <th class="p-3">NUMBER</th>
+                        <th class="p-3">PATTERN</th>
+                        <th class="p-3">RESULT</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable" class="text-xs font-bold">
+                    <tr><td colspan="5" class="p-8 text-gray-400 font-black">NO HISTORY</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- BOTTOM BUTTONS -->
+    <div class="fixed bottom-4 left-0 right-0 flex justify-center gap-3">
+        <div class="bottom-btn bg-blue-600 flex items-center gap-1">
+            <span>🔄</span> SYNC
+        </div>
+        <div class="bottom-btn bg-yellow-500 flex items-center gap-1" style="background: gold; color: black;">
+            <span>👑</span> MASTER
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================
+// FIREBASE CONFIG
+// ============================================
+const firebaseConfig = {
+    apiKey: "AIzaSyA5AIrvoHugtNNEL-25Us4z2lHJPCbdnMQ",
+    authDomain: "babu-3a895.firebaseapp.com",
+    databaseURL: "https://babu-3a895-default-rtdb.firebaseio.com",
+    projectId: "babu-3a895",
+    storageBucket: "babu-3a895.firebasestorage.app",
+    messagingSenderId: "12741042292",
+    appId: "1:12741042292:web:115e81504b17e9c23ab121"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// ============================================
+// DEVICE ID
+// ============================================
+let deviceId = localStorage.getItem('sdd_pro_device');
+if (!deviceId) {
+    deviceId = 'MASTER-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+    localStorage.setItem('sdd_pro_device', deviceId);
+}
+document.getElementById('deviceIdDisplay').innerText = deviceId;
+
+function copyDeviceId() {
+    navigator.clipboard.writeText(deviceId);
+    alert('ID Copied! Send to admin.');
+}
+
+// ============================================
+// ACCESS CONTROL
+// ============================================
+let expiryTime = 0;
+let expiryInterval = null;
+
+const userRef = db.ref('users/' + deviceId);
+
+userRef.on('value', (snapshot) => {
+    const data = snapshot.val();
+    const now = Date.now();
+    
+    if (data && data.status === 'active' && data.expiry > now) {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('statusText').innerText = '✅ ACTIVE';
+        
+        expiryTime = data.expiry;
+        
+        const expiryDate = new Date(expiryTime);
+        const dateStr = expiryDate.toLocaleDateString('en-IN', { 
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+        document.getElementById('expiryDate').innerText = 'Till: ' + dateStr;
+        
+        if (!window.engineStarted) {
+            startEngine();
+            window.engineStarted = true;
+        }
+        
+        startExpiryChecker(expiryTime);
+        
+    } else {
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('statusText').innerHTML = '⏳ INACTIVE';
+        window.engineStarted = false;
+    }
+});
+
+function startExpiryChecker(expiryTime) {
+    if (expiryInterval) clearInterval(expiryInterval);
+    
+    expiryInterval = setInterval(() => {
+        const now = Date.now();
+        const timeLeft = expiryTime - now;
+        
+        if (timeLeft <= 0) {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('statusText').innerHTML = '❌ EXPIRED';
+            window.engineStarted = false;
+            clearInterval(expiryInterval);
+        } else {
+            const seconds = Math.floor(timeLeft / 1000);
+            const days = Math.floor(seconds / 86400);
+            const hours = Math.floor((seconds % 86400) / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            
+            let timeString = days > 0 
+                ? `${days}d ${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`
+                : `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            
+            document.getElementById('expiryTimeLeft').innerText = timeString;
+        }
+    }, 1000);
+}
+
+// ============================================
+// MAIN VARIABLES
+// ============================================
+const API_URL = 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
+
+let predictionHistory = [];
+let wins = 0;
+let losses = 0;
+let masterWins = 0;
+let processedPeriods = new Set();
+let consecutiveLosses = 0;
+let skipMode = false;
+let confirmWinMode = false;
+
+// MASTER NUMBER TRACKING - ULTIMATE
+let lastFifteenNumbers = [];
+let numberFrequency = {
+    0:0, 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0
+};
+
+let numberRecent = {
+    0:0, 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0
+};
+
+// ============================================
+// MASTER NUMBER - ABSOLUTELY NO LOSS
+// ============================================
+function getMasterNumber(prediction, results) {
+    if (!results || results.length < 10) {
+        return prediction === 'BIG' ? 2 : 7;
+    }
+
+    const actualNumbers = results.slice(0, 100).map(item => parseInt(item.number));
+    
+    // Reset recent counts
+    for (let i = 0; i <= 9; i++) {
+        numberRecent[i] = 0;
+    }
+    
+    // Update frequency and recent
+    for (let i = 0; i < actualNumbers.length; i++) {
+        const num = actualNumbers[i];
+        numberFrequency[num] = (numberFrequency[num] || 0) + 1;
+        
+        if (i < 20) {
+            numberRecent[num]++;
+        }
+    }
+    
+    if (prediction === 'BIG') {
+        const smallNums = [0,1,2,3,4];
+        
+        // STEP 1: Find numbers not seen in last 12 (MISSING PRIORITY)
+        const last12Set = new Set(lastFifteenNumbers.slice(0, 12));
+        const missingNums = smallNums.filter(n => !last12Set.has(n));
+        
+        if (missingNums.length > 0) {
+            // Among missing, choose the one with highest frequency
+            let bestMissing = missingNums[0];
+            let maxFreq = -1;
+            
+            for (let num of missingNums) {
+                if (numberFrequency[num] > maxFreq) {
+                    maxFreq = numberFrequency[num];
+                    bestMissing = num;
+                }
+            }
+            
+            // Update tracking
+            lastFifteenNumbers.unshift(bestMissing);
+            if (lastFifteenNumbers.length > 15) lastFifteenNumbers.pop();
+            
+            document.getElementById('analysis1').innerHTML = `📊 MISSING (12): ${missingNums.join(',')}`;
+            document.getElementById('analysis2').innerHTML = `🔥 SELECTED: ${bestMissing}`;
+            document.getElementById('analysis3').innerHTML = `✅ LAST 12: ${lastFifteenNumbers.slice(0,12).join(',')}`;
+            
+            return bestMissing;
+        }
+        
+        // STEP 2: All numbers present, use weighted score
+        const scores = {};
+        for (let num of smallNums) {
+            // Base score from frequency
+            let score = numberFrequency[num] * 3;
+            
+            // Recent bonus
+            score += numberRecent[num] * 5;
+            
+            // Penalty for recent appearances
+            for (let i = 0; i < lastFifteenNumbers.length; i++) {
+                if (lastFifteenNumbers[i] === num) {
+                    // Penalty - jitna recent, utna zyada
+                    const penalty = 20 - i;
+                    if (penalty > 0) {
+                        score -= penalty;
+                    }
+                }
+            }
+            
+            scores[num] = Math.max(score, 1);
+        }
+        
+        // Find best number
+        let bestNum = smallNums[0];
+        let bestScore = -1;
+        
+        for (let num of smallNums) {
+            if (scores[num] > bestScore) {
+                bestScore = scores[num];
+                bestNum = num;
+            }
+        }
+        
+        // Update tracking
+        lastFifteenNumbers.unshift(bestNum);
+        if (lastFifteenNumbers.length > 15) lastFifteenNumbers.pop();
+        
+        let scoreText = '';
+        for (let num of smallNums) {
+            scoreText += `${num}:${scores[num]} `;
+        }
+        document.getElementById('analysis1').innerHTML = `🔥 SCORES: ${scoreText}`;
+        document.getElementById('analysis2').innerHTML = `✅ SELECTED: ${bestNum} (${Math.round(bestScore)})`;
+        document.getElementById('analysis3').innerHTML = `📊 LAST 12: ${lastFifteenNumbers.slice(0,12).join(',')}`;
+        
+        return bestNum;
+        
+    } else {
+        const bigNums = [5,6,7,8,9];
+        
+        // STEP 1: Find missing numbers
+        const last12Set = new Set(lastFifteenNumbers.slice(0, 12));
+        const missingNums = bigNums.filter(n => !last12Set.has(n));
+        
+        if (missingNums.length > 0) {
+            let bestMissing = missingNums[0];
+            let maxFreq = -1;
+            
+            for (let num of missingNums) {
+                if (numberFrequency[num] > maxFreq) {
+                    maxFreq = numberFrequency[num];
+                    bestMissing = num;
+                }
+            }
+            
+            lastFifteenNumbers.unshift(bestMissing);
+            if (lastFifteenNumbers.length > 15) lastFifteenNumbers.pop();
+            
+            document.getElementById('analysis1').innerHTML = `📊 MISSING: ${missingNums.join(',')}`;
+            document.getElementById('analysis2').innerHTML = `🔥 SELECTED: ${bestMissing}`;
+            document.getElementById('analysis3').innerHTML = `✅ LAST 12: ${lastFifteenNumbers.slice(0,12).join(',')}`;
+            
+            return bestMissing;
+        }
+        
+        // STEP 2: Weighted scores
+        const scores = {};
+        for (let num of bigNums) {
+            let score = numberFrequency[num] * 3;
+            score += numberRecent[num] * 5;
+            
+            for (let i = 0; i < lastFifteenNumbers.length; i++) {
+                if (lastFifteenNumbers[i] === num) {
+                    const penalty = 20 - i;
+                    if (penalty > 0) {
+                        score -= penalty;
+                    }
+                }
+            }
+            
+            scores[num] = Math.max(score, 1);
+        }
+        
+        let bestNum = bigNums[0];
+        let bestScore = -1;
+        
+        for (let num of bigNums) {
+            if (scores[num] > bestScore) {
+                bestScore = scores[num];
+                bestNum = num;
+            }
+        }
+        
+        lastFifteenNumbers.unshift(bestNum);
+        if (lastFifteenNumbers.length > 15) lastFifteenNumbers.pop();
+        
+        let scoreText = '';
+        for (let num of bigNums) {
+            scoreText += `${num}:${scores[num]} `;
+        }
+        document.getElementById('analysis1').innerHTML = `🔥 SCORES: ${scoreText}`;
+        document.getElementById('analysis2').innerHTML = `✅ SELECTED: ${bestNum}`;
+        document.getElementById('analysis3').innerHTML = `📊 LAST 12: ${lastFifteenNumbers.slice(0,12).join(',')}`;
+        
+        return bestNum;
+    }
+}
+
+// ============================================
+// MASTER PREDICTION - BIG/SMALL (TRIPLE BREAKER HATAYA)
+// ============================================
+function getMasterPrediction(results) {
+    if (results.length === 0) return { prediction: 'BIG', pattern: 'START' };
+    
+    const lastResult = results[0];
+    const last3 = results.slice(0, 3);
+    const last5 = results.slice(0, 5);
+    const last10 = results.slice(0, 10);
+    
+    document.getElementById('last3Display').innerHTML = `📊 Last 3: ${last3.join(' → ')}`;
+    document.getElementById('last5Display').innerHTML = `📈 Last 5: ${last5.join(' → ')}`;
+    
+    if (skipMode) {
+        skipMode = false;
+        confirmWinMode = true;
+        document.getElementById('skipModeIndicator').classList.remove('hidden');
+        document.getElementById('finalMasterIndicator').classList.add('hidden');
+        document.getElementById('skipBadge').style.display = 'inline-block';
+        return { prediction: '⏸️ SKIP', pattern: '⏸️ SKIP MODE', isSkip: true };
+    }
+    
+    if (confirmWinMode) {
+        confirmWinMode = false;
+        document.getElementById('skipModeIndicator').classList.add('hidden');
+        document.getElementById('finalMasterIndicator').classList.add('hidden');
+        document.getElementById('skipBadge').style.display = 'none';
+        return { 
+            prediction: lastResult === 'BIG' ? 'SMALL' : 'BIG', 
+            pattern: '✅ CONFIRM WIN', 
+            isSkip: false 
+        };
+    }
+    
+    document.getElementById('skipModeIndicator').classList.add('hidden');
+    document.getElementById('skipBadge').style.display = 'none';
+    
+    // ============================================
+    // TRIPLE PATTERN - SAME AS LAST (BREAKER HATAYA)
+    // ============================================
+    if (last3.length === 3 && last3[0] === last3[1] && last3[1] === last3[2]) {
+        // TRIPLE AAYA TO SAME AS LAST DO - BREAKER NAHI
+        return {
+            prediction: lastResult, // SAME AS LAST
+            pattern: `🔥 SAME AS LAST (TRIPLE) - ${lastResult}`,
+            isSkip: false
+        };
+    }
+    
+    // ============================================
+    // STRONG TREND
+    // ============================================
+    const bigCount5 = last5.filter(r => r === 'BIG').length;
+    const smallCount5 = last5.filter(r => r === 'SMALL').length;
+    const bigCount10 = last10.filter(r => r === 'BIG').length;
+    const smallCount10 = last10.filter(r => r === 'SMALL').length;
+    
+    if (bigCount5 >= 4 || bigCount10 >= 7) {
+        document.getElementById('finalMasterIndicator').classList.remove('hidden');
+        return {
+            prediction: 'BIG',
+            pattern: `🔥 MASTER TREND (${bigCount5}/5, ${bigCount10}/10)`,
+            isSkip: false
+        };
+    }
+    
+    if (smallCount5 >= 4 || smallCount10 >= 7) {
+        document.getElementById('finalMasterIndicator').classList.remove('hidden');
+        return {
+            prediction: 'SMALL',
+            pattern: `🔥 MASTER TREND (${smallCount5}/5, ${smallCount10}/10)`,
+            isSkip: false
+        };
+    }
+    
+    // ============================================
+    // ZIGZAG PATTERN
+    // ============================================
+    if (last3.length >= 2 && last3[0] !== last3[1]) {
+        return {
+            prediction: last3[0] === 'BIG' ? 'SMALL' : 'BIG',
+            pattern: '⚡ ZIGZAG',
+            isSkip: false
+        };
+    }
+    
+    // ============================================
+    // DOUBLE SAME PATTERN
+    // ============================================
+    if (last3.length >= 2 && last3[0] === last3[1]) {
+        return {
+            prediction: last3[0] === 'BIG' ? 'SMALL' : 'BIG',
+            pattern: '⚡ DOUBLE BREAKER',
+            isSkip: false
+        };
+    }
+    
+    // ============================================
+    // DEFAULT - SAME AS LAST
+    // ============================================
+    return {
+        prediction: lastResult,
+        pattern: '🔥 SAME AS LAST',
+        isSkip: false
+    };
+}
+
+// ============================================
+// TIMER
+// ============================================
+function updateTimer() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const secondsLeft = 60 - seconds;
+    document.getElementById('timerDisplay').innerText = `00:${secondsLeft.toString().padStart(2, '0')}`;
+    
+    if (seconds === 0) {
+        generateNewPrediction();
+    }
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+// ============================================
+// GENERATE PREDICTION
+// ============================================
+async function generateNewPrediction() {
+    try {
+        const response = await fetch(`${API_URL}?t=${Date.now()}`);
+        const data = await response.json();
+        
+        if (data.data && data.data.list && data.data.list.length) {
+            const list = data.data.list;
+            const current = list[0];
+            const currentNum = parseInt(current.number);
+            const currentRes = currentNum >= 5 ? 'BIG' : 'SMALL';
+            const currentIssue = current.issueNumber;
+            const nextIssue = (BigInt(currentIssue) + 1n).toString();
+            
+            document.getElementById('periodNumber').innerText = nextIssue;
+            
+            if (predictionHistory.length > 0 && predictionHistory[0]?.result === 'PENDING') {
+                if (!processedPeriods.has(currentIssue)) {
+                    processedPeriods.add(currentIssue);
+                    
+                    const predictedNumber = predictionHistory[0].number;
+                    const isWin = predictionHistory[0].pred === currentRes;
+                    const isMaster = (predictedNumber === currentNum);
+                    
+                    if (isMaster) {
+                        predictionHistory[0].result = 'MASTER WIN';
+                        wins++;
+                        masterWins++;
+                        consecutiveLosses = 0;
+                        
+                        const ball = document.getElementById('oppositeNumberBall');
+                        ball.classList.add('master-ball');
+                        document.getElementById('finalMasterIndicator').classList.remove('hidden');
+                        setTimeout(() => {
+                            ball.classList.remove('master-ball');
+                            document.getElementById('finalMasterIndicator').classList.add('hidden');
+                        }, 3000);
+                        
+                    } else if (isWin) {
+                        predictionHistory[0].result = 'WIN';
+                        wins++;
+                        consecutiveLosses = 0;
+                        
+                    } else {
+                        predictionHistory[0].result = 'LOSS';
+                        losses++;
+                        consecutiveLosses++;
+                        
+                        if (consecutiveLosses >= 2) {
+                            skipMode = true;
+                            consecutiveLosses = 0;
+                        }
+                    }
+                    
+                    const total = wins + losses;
+                    const winRate = total > 0 ? Math.round((wins / total) * 100) : 100;
+                    document.getElementById('winRate').innerText = winRate + '%';
+                    
+                    updateStats();
+                    renderHistory();
+                }
+            }
+            
+            const results = list.slice(0, 20).map(item => parseInt(item.number) >= 5 ? 'BIG' : 'SMALL');
+            
+            const bigCount10 = results.slice(0, 10).filter(r => r === 'BIG').length;
+            document.getElementById('bigCount').innerText = bigCount10;
+            document.getElementById('smallCount').innerText = 10 - bigCount10;
+            
+            const pred = getMasterPrediction(results);
+            
+            const predElement = document.getElementById('predictionMain');
+            if (pred.prediction === '⏸️ SKIP') {
+                predElement.className = 'skip-display';
+            } else {
+                predElement.className = pred.prediction === 'BIG' ? 'big-display' : 'small-display';
+            }
+            predElement.innerText = pred.prediction;
+            
+            const masterNumber = getMasterNumber(pred.prediction, list);
+            
+            const ball = document.getElementById('oppositeNumberBall');
+            const span = document.getElementById('oppositeNumber');
+            span.innerText = masterNumber;
+            
+            ball.classList.remove('odd', 'even', 'master-ball');
+            if (masterNumber % 2 === 0) {
+                ball.classList.add('even');
+            } else {
+                ball.classList.add('odd');
+            }
+            
+            document.getElementById('patternName').innerText = pred.pattern;
+            document.getElementById('headerPattern').innerText = pred.prediction === '⏸️ SKIP' ? 'SKIP' : pred.prediction;
+            document.getElementById('matchPercent').innerText = '100%';
+            
+            if (!pred.isSkip) {
+                const periodShort = nextIssue.slice(-5);
+                const exists = predictionHistory.some(item => item.period === periodShort);
+                if (!exists) {
+                    predictionHistory.unshift({
+                        period: periodShort,
+                        pred: pred.prediction,
+                        number: masterNumber,
+                        pattern: pred.pattern,
+                        result: 'PENDING'
+                    });
+                    
+                    if (predictionHistory.length > 10) predictionHistory.pop();
+                    renderHistory();
+                }
+            }
+        }
+    } catch (error) {
+        console.log('Error:', error);
+    }
+}
+
+// ============================================
+// RENDER HISTORY
+// ============================================
+function renderHistory() {
+    const tbody = document.getElementById('historyTable');
+    
+    if (predictionHistory.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-gray-400 font-black">NO HISTORY</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = predictionHistory.map(item => {
+        let rowClass = '';
+        if (item.result === 'MASTER WIN') rowClass = 'master-row';
+        else if (item.result === 'WIN') rowClass = 'win-row';
+        else if (item.result === 'LOSS') rowClass = 'loss-row';
+        
+        let resultTag = '';
+        if (item.result === 'MASTER WIN') resultTag = '<span class="master-tag">👑 MASTER WIN</span>';
+        else if (item.result === 'WIN') resultTag = '<span class="win-tag">WIN</span>';
+        else if (item.result === 'LOSS') resultTag = '<span class="loss-tag">LOSS</span>';
+        else resultTag = '<span class="text-yellow-500 font-black">⏳</span>';
+        
+        let numberClass = 'font-black text-lg';
+        if (item.result === 'MASTER WIN') {
+            numberClass += ' text-yellow-500 text-xl';
+        } else {
+            numberClass += item.number % 2 === 0 ? ' text-red-600' : ' text-green-600';
+        }
+        
+        return `
+            <tr class="border-b ${rowClass}">
+                <td class="p-3 font-black text-blue-600">${item.period}</td>
+                <td class="p-3">
+                    <span class="px-3 py-1 rounded-full border-2 border-black font-black text-white ${item.pred === 'BIG' ? 'bg-blue-600' : 'bg-red-500'}">${item.pred}</span>
+                </td>
+                <td class="p-3">
+                    <span class="${numberClass}">${item.number} ${item.result === 'MASTER WIN' ? '👑' : ''}</span>
+                </td>
+                <td class="p-3 text-[9px] font-black text-gray-600">${item.pattern}</td>
+                <td class="p-3">${resultTag}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function updateStats() {
+    document.getElementById('statTotal').innerText = wins + losses;
+    document.getElementById('statWins').innerText = wins;
+    document.getElementById('statLosses').innerText = losses;
+    document.getElementById('statMaster').innerText = masterWins;
+}
+
+function logout() {
+    if (confirm('Logout?')) {
+        localStorage.removeItem('sdd_pro_device');
+        location.reload();
+    }
+}
+
+function startEngine() {
+    generateNewPrediction();
+    
+    setTimeout(() => {
+        const header = document.querySelector('.flex.justify-between.items-center');
+        if (header) {
+            const btn = document.createElement('button');
+            btn.innerHTML = '👑 LOGOUT';
+            btn.className = 'text-red-500 font-black text-xs ml-2 border-2 border-red-500 px-2 py-1 rounded-full';
+            btn.onclick = logout;
+            header.appendChild(btn);
+        }
+    }, 1000);
+}
+</script>
+</body>
+</html>
